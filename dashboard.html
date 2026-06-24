@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard|AquaGuard</title>
+    <link rel="icon" type="image/png" href="./images/favicon.jpg">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="responsive.css">
+</head>
+
+<body>
+    <!--Dashboard starts here-->
+    <div class="dashboard-wrapper">
+        <!-- SIDEBAR -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <i class="bi bi-droplet-fill"></i>
+                <h3>AquaGuard</h3>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="#" class="active"><i class="bi bi-grid-fill"></i>Dashboard</a></li>
+                <li><a href="Submit.Sample.html"><i class="bi bi-upload"></i>Submit Sample</a></li>
+                <li><a href="results.html"><i class="bi bi-clipboard-data"></i>Results</a></li>
+                <li><a href="records.html"><i class="bi bi-clock-history"></i>Records</a></li>
+                <li><a href="calculator.html"><i class="bi bi-calculator"></i>Calculator</a></li>
+                <li><a href="alerts.html"><i class="bi bi-bell"></i>Alerts</a></li>
+                <li><a href="water-map.html"><i class="bi bi-geo-alt"></i>Water Map</a></li>
+                <li><a href="contact.html"><i class="bi bi-book"></i>Contact</a></li>
+                <li><a href="index.html"><i class="bi bi-box-arrow-left"></i>Logout</a></li>
+            </ul>
+        </aside>
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+            <!-- TOP NAV -->
+            <div class="topbar">
+                <button class="menu-btn" id="menuBtn"><i class="bi bi-list"></i></button>
+                <h4>Dashboard Overview</h4>
+                <img src="images/icon. img.png" alt="User"
+                    class="user-avatar">
+            </div>
+            <!-- SUMMARY CARDS -->
+            <section class="dashboard-cards" style="margin-bottom: 80px;">
+                <div class="row g-4">
+                    <div class="col-lg-3 col-md-6">
+                            <div class="summary-card summary-card--total">
+                            <i class="bi bi-droplet-half"></i>
+
+                            <h3>1,240</h3>
+                            <p>Total Samples</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <div class="summary-card summary-card--safe">
+                            <i class="bi bi-check-circle-fill"></i>
+                            <h3>980</h3>
+                            <p>Safe Sources</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <div class="summary-card summary-card--warning">
+                            <i class="bi bi-exclamation-triangle-fill"></i>
+                            <h3>180</h3>
+                            <p>Warning Sources</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <div class="summary-card summary-card--critical">
+                            <i class="bi bi-x-octagon-fill"></i>
+                            <h3>80</h3>
+                            <p>Critical Sources</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <!--Dashboard ends here-->
+
+    <!--Water quality status-->
+    <section class="quality-status" style="margin-top: 2px;">
+        <div class="row g-4" style="padding-left: 250px;">
+            <div class="col-lg-3 col-md-6">
+                <div class="quality-card">
+                    <img src="images/PP.jpg" alt="pH">
+                    <h5>pH Level</h5>
+                    <h3>7.2</h3>
+                    <span class="status-good"> Optimal </span>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="quality-card">
+                    <img src="images/turbidity.jpg" alt="Turbidity">
+                    <h5>Turbidity</h5>
+                    <h3>3 NTU</h3>
+                    <span class="status-good"> Safe</span>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="quality-card">
+                    <img src="images/temp.jpg" alt="Temperature">
+                    <h5>Temperature</h5>
+                    <h3>24°C</h3>
+                    <span class="status-good">Stable</span>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="quality-card">
+                    <img src="images/Do.jpg" alt="Oxygen">
+                    <h5>Dissolved Oxygen</h5>
+                    <h3>8.4 mg/L</h3>
+                    <span class="status-good">Healthy</span>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!--Water quality status ends here-->
+
+    <!--Line charts starts here-->
+    <section class="chart-section">
+        <div class="chart-card" style="padding-left: 260px;">
+            <h4>Water Quality Trend</h4>
+            <canvas id="lineChart" height="120"></canvas>
+        </div>
+    </section>
+    <!--Line charts ends here-->
+
+    <!--Bar and Pie Chart starts here-->
+    <section class="analytics-section">
+        <div class="row g-4">
+            <!-- BAR CHART -->
+            <div class="col-lg-8">
+                <div class="chart-card" style="padding-left: 250px;">
+                    <h4 class="chart-title">Water Quality by Location</h4>
+                    <canvas id="barChart"></canvas>
+                </div>
+            </div>
+            <!-- PIE CHART -->
+            <div class="col-lg-4">
+                <div class="chart-card">
+                    <h4 class="chart-title">Source Status</h4>
+                    <canvas id="pieChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <footer class="text-center py-3 mt-4">
+
+            <small>
+
+                © 2026 AquaGuard |
+                Water Quality Monitoring System
+
+            </small>
+
+        </footer>
+    </section>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="script.js"></script>
+    
+</body>
+
+</html>

@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sample|AquaGuard</title>
+    <link rel="icon" type="image/png" href="./images/favicon.jpg">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="responsive.css">
+</head>
+
+<body>
+    <!-- Sample starts here -->
+    <section class="sample-hero">
+        <div class="sample-overlay">
+            <div class="container">
+                <h1>Your Sample Could Save a Community</h1>
+                <p>Submit water samples for testing, monitoring and safety assessment.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Progress bar -->
+    <section class="progress-section">
+        <div class="container">
+            <div class="step-progress">
+                <div class="step active" id="progress1">
+                    <span>1</span>
+                    <p>Sample Info</p>
+                </div>
+                <div class="step" id="progress2">
+                    <span>2</span>
+                    <p>Water Image</p>
+                </div>
+                <div class="step" id="progress3">
+                    <span>3</span>
+                    <p>Lab Parameters</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sample form area -->
+    <section class="sample-form-section">
+        <div class="container bg-primary">
+            <div class="row g-5">
+                <!-- LEFT SIDE -->
+                <div class="col-12 col-lg-6">
+
+                    <div class="form-card mb-2" style="height: 450px;">
+                        <!-- Step 1 -->
+                        <div id="step1" class="form-step">
+                            <h3>Sample Information</h3>
+                            <form id="sampleForm">
+                                <div class="row">
+                                    <!-- SAMPLE ID -->
+                                    <div class="col-md-6 mb-3">
+                                        <label>Sample ID</label>
+                                        <input type="text" class="form-control" id="sampleId" readonly>
+                                    </div>
+
+                                    <!-- DATE -->
+                                    <div class="col-md-6 mb-3">
+                                        <label>Collection Date</label>
+                                        <input type="date" class="form-control" required>
+                                    </div>
+                                </div>
+
+                                <!-- LOCATION -->
+                                <div class="mb-3">
+                                    <label>Collection Location</label>
+                                    <input type="text" class="form-control" placeholder="Enter Location" required>
+                                </div>
+
+                                <!-- WATER SOURCE -->
+                                <div class="mb-3">
+                                    <label>Water Source</label>
+                                    <select class="form-select" required>
+                                        <option value="">Select Source</option>
+                                        <option>Borehole</option>
+                                        <option>River</option>
+                                        <option>Lake</option>
+                                        <option>Well</option>
+                                        <option>Spring</option>
+                                        <option>Sachet Water</option>
+                                        <option>Bottled Water</option>
+                                        <option>Municipal Tap Water</option>
+                                    </select>
+                                </div>
+
+                                <!-- COLLECTED BY -->
+                                <div class="mb-4">
+                                    <label>Collected By</label>
+                                    <input type="text" class="form-control" placeholder="Enter Collector Name">
+                                </div>
+
+                                <button type="button" class="btn btn-primary" id="nextStep">Next Step</button>
+                            </form>
+                        </div>
+
+                        <!-- Step 2 Water Image -->
+                        <div id="step2" class="form-step d-none">
+                            <h3 class="mb-4">Water Sample Image</h3>
+
+                            <div class="upload-box" id="uploadBox">
+                                <input type="file" id="waterImage" accept="image/*" hidden>
+                                <i class="bi bi-cloud-arrow-up-fill upload-icon"></i>
+                                <h5>Drag & Drop Water Image</h5>
+                                <p>or click to upload</p>
+                            </div>
+
+                            <div class="preview-container mt-4">
+                                <img id="imagePreview" src="" alt="Preview">
+                            </div>
+
+                            <div class="mt-4">
+                                <label class="form-label">Observation Notes</label>
+                                <textarea class="form-control" rows="2"
+                                    placeholder="Describe water color, odor, particles or any unusual observations..."></textarea>
+                            </div>
+
+                            <div class="mt-4 d-flex justify-content-between">
+                                <button type="button" class="btn btn-secondary" id="backToStep1">Previous</button>
+                                <button type="button" class="btn btn-primary" id="nextToStep3">Next Step</button>
+                            </div>
+                        </div>
+
+                        <!-- =====================================
+        STEP 3 - LAB PARAMETERS
+===================================== -->
+
+                        <div id="step3" class="form-step d-none">
+
+                            <h3 class="mb-4">
+                                Laboratory Parameters
+                            </h3>
+
+                            <div class="row">
+
+                                <div class="col-md-6 mb-2">
+
+                                    <label class="form-label">
+                                        pH Level
+                                    </label>
+
+                                    <input type="number" step="0.1" class="form-control" id="ph">
+
+                                </div>
+
+                                <div class="col-md-6 mb-2">
+
+                                    <label class="form-label">
+                                        Turbidity (NTU)
+                                    </label>
+
+                                    <input type="number" class="form-control" id="turbidity">
+
+                                </div>
+
+                                <div class="col-md-6 mb-2">
+
+                                    <label class="form-label">
+                                        Temperature (°C)
+                                    </label>
+
+                                    <input type="number" class="form-control" id="temperature">
+
+                                </div>
+
+                                <div class="col-md-6 mb-2">
+
+                                    <label class="form-label">
+                                        Dissolved Oxygen (mg/L)
+                                    </label>
+
+                                    <input type="number" step="0.1" class="form-control" id="oxygen">
+
+                                </div>
+
+                                <div class="col-md-6 mb-2">
+
+                                    <label class="form-label">
+                                        TDS (ppm)
+                                    </label>
+
+                                    <input type="number" class="form-control" id="tds">
+
+                                </div>
+
+                                <div class="col-md-6 mb-2">
+
+                                    <label class="form-label">
+                                        Conductivity (µS/cm)
+                                    </label>
+
+                                    <input type="number" class="form-control" id="conductivity">
+
+                                </div>
+
+                                <div class="col-md-6 mb-2">
+
+                                    <label class="form-label">
+                                        Nitrate (mg/L)
+                                    </label>
+
+                                    <input type="number" class="form-control" id="nitrate">
+
+                                </div>
+
+                                <div class="col-md-6 mb-2">
+
+                                    <label class="form-label">
+                                        Coliform Bacteria
+                                    </label>
+
+                                    <select class="form-select" id="coliform">
+
+                                        <option value="">
+                                            Select
+                                        </option>
+
+                                        <option>
+                                            Not Detected
+                                        </option>
+
+                                        <option>
+                                            Detected
+                                        </option>
+
+                                    </select>
+
+                                </div>
+
+                            </div>
+
+                            <div class="d-flex justify-content-between mt-4">
+
+                                <button type="button" class="btn btn-secondary" id="backToStep2">
+
+                                    Previous
+
+                                </button>
+
+                                <button type="button" class="btn btn-success" id="analyzeBtn">
+
+                                    Analyze Sample
+
+                                </button>
+
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RIGHT SIDE -->
+                <div class="col-12 col-lg-5">
+
+                    <div class="preview-card">
+                        <img src="images/ws.jpg" alt="Water Testing" style="width: 300px;">
+                        <h4>Sample Preview</h4>
+                        <p>Sample details will appear here.</p>
+
+                        <div class="sample-info">
+                            <p><strong>ID:</strong> <span id="previewId"></span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer class="text-center py-3 mt-4">
+
+            <small>
+
+                © 2026 AquaGuard |
+                Water Quality Monitoring System
+
+            </small>
+
+        </footer>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="sample-steps.js"></script>
+</body>
+
+</html>

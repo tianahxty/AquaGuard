@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aquaguard</title>
+    <link rel="icon" type="image/png" href="./images/favicon.jpg">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="responsive.css">
+
+</head>
+
+<body>
+    <!---Navabr starts here-->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html"><i class="bi bi-droplet-fill"></i>AQUAGUARD</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a href="index.html" class="nav-link text-light">Home</a></li>
+                    <li class="nav-item"><a href="water-map.html" class="nav-link text-light">Water Map</a></li>
+                    <li class="nav-item"><a href="alerts.html" class="nav-link text-light">Alerts</a></li>
+                    <li class="nav-item"><a href="calculator.html" class="nav-link text-light">calculator</a></li>
+                    <li class="nav-item"><a href="about.html" class="nav-link text-light">About</a></li>
+                    <li class="nav-item"><a href="contact.html" class="nav-link text-light">Contact</a></li>
+                </ul>
+                <div class="d-flex align-items-center gap-2">
+                    <a href="login.html" class="btn btn-outline-primary" style="color: #ffffff;">Login</a>
+                    <a href="login.html" class="btn btn-primary">Register</a>
+                    <!-- Dark Mode -->
+                    <button id="themeToggle" role="switch" class="btn ms-3 theme-btn"><i
+                            class="bi bi-moon-stars-fill"></i></button>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <!--Navbar ends here-->
+
+    <!--Heo starts here-->
+    <section class="hero">
+        <div class="container">
+            <div class="row align-items-center min-vh-100">
+                <div class="col-lg-7">
+                    <div class="hero-content">
+                        <span class="hero-badge">🌊 Clean water starts with knowing the truth.</span>
+                        <h1>Know Your Water. Protect Your Life.</h1>
+                        <p> Monitor, analyze and protect water quality through real-time testing, reporting and
+                            community awareness.</p>
+                        <div class="hero-buttons"><a href="login.html" class="btn btn-primary btn-lg">Test Your
+                                Water</a>
+                            <a href="login.html" class="btn btn-outline-light btn-lg text-primary">View Dashboard</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!--Hero ends here-->
+
+    <!--stat sect starts here-->
+    <section class="stats-bar">
+        <div class="container">
+            <div class="stats-wrapper">
+                <div class="stat-item">
+                    <i class="bi bi-droplet-half"></i>
+                    <h2 class="counter" data-target="1240">0</h2>
+                    <p>Water Samples</p>
+                </div>
+                <div class="stat-item">
+                    <i class="bi bi-geo-alt-fill"></i>
+                    <h2 class="counter" data-target="38">0</h2>
+                    <p>Locations</p>
+                </div>
+                <div class="stat-item">
+                    <i class="bi bi-shield-check"></i>
+                    <h2 class="counter" data-target="95">0</h2>
+                    <p>Accuracy Rate</p>
+                </div>
+                <div class="stat-item">
+                    <i class="bi bi-clock-history"></i>
+                    <h2 class="counter" data-target="24">0</h2>
+                    <p>24/7 Monitoring</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!--Stat sect ends here-->
+
+    <!--Water quality over view start here--->
+    <section class="water-quality">
+        <div class="container">
+            <div class="section-title text-center">
+                <h2>Water Quality Overview</h2>
+                <p>Real-time monitoring of critical water quality parameters.</p>
+            </div>
+            <div class="row g-4">
+                <!-- pH -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="quality-card" style="background-color: white;">
+                        <div class="quality-icon">
+                            <i class="bi bi-droplet"></i>
+                        </div>
+                        <h5 class="text-primary">pH Level</h5>
+                        <h3 class="text-primary">7.2</h3>
+                        <span class="status safe">SAFE</span>
+                        <div class="progress mt-3">
+                            <div class="progress-bar bg-success" style="width:85%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Turbidity -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="quality-card" style="background-color: white;">
+                        <div class="quality-icon">
+                            <i class="bi bi-water"></i>
+                        </div>
+                        <h5 class="text-primary">Turbidity</h5>
+                        <h3 class="text-primary">3 NTU</h3>
+                        <span class="status warning">MODERATE</span>
+                        <div class="progress mt-3">
+                            <div class="progress-bar bg-warning" style="width:65%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Temperature -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="quality-card" style="background-color: white;">
+                        <div class="quality-icon">
+                            <i class="bi bi-thermometer-half"></i>
+                        </div>
+                        <h5 class="text-primary">Temperature</h5>
+                        <h3 class="text-primary">24°C</h3>
+                        <span class="status safe">NORMAL</span>
+                        <div class="progress mt-3">
+                            <div class="progress-bar bg-success" style="width:80%"></div>
+                        </div>
+                    </div>
+                </div>
+                <!-- DO -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="quality-card" style="background-color: white;">
+                        <div class="quality-icon">
+                            <i class="bi bi-shield-check"></i>
+                        </div>
+                        <h5 class="text-primary">Dissolved Oxygen</h5>
+                        <h3 class="text-primary">8.5 mg/L</h3>
+                        <span class="status excellent">EXCELLENT</span>
+                        <div class="progress mt-3">
+                            <div class="progress-bar bg-primary" style="width:95%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!--Water quality oveeview ends here-->
+
+    <!--How it works starts here-->
+    <section class="how-it-works">
+        <div class="container">
+            <div class="section-title text-center">
+                <h2>How AquaGuard Works</h2>
+                <p>Follow a simple process to monitor and protect water quality.</p>
+            </div>
+            <div class="row align-items-center g-5">
+                <!-- Image -->
+                <div class="col-lg-6">
+                    <div class="process-image">
+                        <img src="images/SECT IMAGE.jpeg" alt="Laboratory Water Testing" class="img-fluid rounded-4"
+                            style="width: 500px; height: 600px;">
+                    </div>
+                </div>
+                <!-- Steps -->
+                <div class="col-lg-6">
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <span>1</span>
+                            <div>
+                                <h5>Create Account</h5>
+                                <p>Register to access AquaGuard services.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <span>2</span>
+                            <div>
+                                <h5>Login</h5>
+                                <p>Securely access your dashboard.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <span>3</span>
+                            <div>
+                                <h5>Submit Sample</h5>
+                                <p>Upload water sample details and location.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <span>4</span>
+                            <div>
+                                <h5>Laboratory Analysis</h5>
+                                <p>Samples are analyzed using quality parameters.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <span>5</span>
+                            <div>
+                                <h5>View Results</h5>
+                                <p>Access detailed reports and charts.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <span>6</span>
+                            <div>
+                                <h5>Receive Alerts</h5>
+                                <p>Get notified when contamination is detected.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!--How it works ends here-->
+
+    <!--Testimonisls starts here-->
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-title text-center">
+                <h2>What People Say About AquaGuard</h2>
+                <p>Trusted by researchers, communities, and environmental professionals.</p>
+            </div>
+            <div class="row g-4">
+
+                <!-- Testimonial 1 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="testimonial-card">
+                        <img src="images/ET.png"
+                            alt="Researcher">
+                        <h5>Dr. Sarah Johnson</h5>
+                        <small>Environmental Researcher</small>
+                        <p>AquaGuard has improved how we monitor and interpret water quality data across multiple
+                            locations.</p>
+                    </div>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="testimonial-card">
+                        <img src="images/EB.png"
+                            alt="Officer">
+                        <h5>Michael Adams</h5>
+                        <small>Water Quality Officer</small>
+                        <p>The alert system allows us to quickly respond whenever contamination risks arise.</p>
+                    </div>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="testimonial-card">
+                        <img src="images/EJ.png"
+                            alt="Community Leader">
+                        <h5>Amina Yusuf</h5>
+                        <small>Community Representative</small>
+                        <p> Access to water testing result has increased awareness, and confidence in our community.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!--Testimonials ends here-->
+
+    <!--Partnership starts here-->
+    <section class="partners">
+        <div class="container">
+            <div class="section-title text-center">
+                <h2>Trusted Organizations & Stakeholders</h2>
+                <p>Organizations and institutions relevant to water quality monitoring and public health.</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-2 col-md-4 col-6">
+                    <div class="partner-card">
+                        <img src="images/WHo2.png" alt="WHO">
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 col-6">
+                    <div class="partner-card">
+                        <img src="images/epa.png" alt="EPA">
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 col-6">
+                    <div class="partner-card">
+                        <img src="images/nafdac.png" alt="NAFDAC">
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 col-6">
+                    <div class="partner-card">
+                        <img src="images/cway.jpg" alt="CWAY">
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 col-6">
+                    <div class="partner-card">
+                        <img src="images/Eva.jpg" alt="EVA">
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 col-6">
+                    <div class="partner-card">
+                        <img src="images/water aid.png" alt="WaterAid">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!--Partnership ends here-->
+
+    <!--Newsletter starts here-->
+    <section class="newsletter">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <img src="https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?auto=format&fit=crop&w=900&q=80"
+                        class="img-fluid rounded-4" alt="Newsletter">
+                </div>
+                <div class="col-lg-6">
+                    <div class="newsletter-content">
+                        <h2> Stay Updated</h2>
+                        <p>Receive water quality alerts, safety tips, and environmental news.</p>
+                        <form id="newsletterForm">
+                            <div class="input-group">
+                                <input type="email" class="form-control" placeholder="Enter Email">
+                                <button class="btn btn-primary">Subscribe</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!--Newsletter ends here-->
+
+    <!--Footer start here-->
+    <footer class="footer show-footer">
+        <div class="container">
+            <div class="row g-4">
+                <!-- Brand -->
+                <div class="col-lg-4">
+                    <div class="footer-brand">
+                        <h3><i class="bi bi-droplet-fill"></i>AQUAGUARD</h3>
+                        <p>Empowering communities through water quality monitoring, environmental awareness, and public
+                            health protection.</p>
+                    </div>
+                </div>
+                <!-- Quick Links -->
+                <div class="col-lg-2 col-md-6">
+                    <h5 class="hed">Quick Links</h5>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="calculator.html">calculator</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <!-- Services -->
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="header">Services</h5>
+                    <ul class="footer-links">
+                        <li><a href="login.html">Water Testing</a></li>
+                        <li><a href="login.html">Dashboard</a></li>
+                        <li><a href="alerts.html">Alerts</a></li>
+                        <li><a href="water-map.html">Water Map</a></li>
+                    </ul>
+                </div>
+                <!-- Contact -->
+                <div class="col-lg-3">
+                    <h5 class="had">Contact</h5>
+                    <ul class="footer-contact">
+                        <li><i class="bi bi-geo-alt"></i>Lagos, Nigeria</li>
+                        <li><i class="bi bi-envelope"></i>info@aquaguard.com</li>
+                        <li><i class="bi bi-telephone"></i>+234 8131898560</li>
+                    </ul>
+                </div>
+            </div>
+            <!-- Divider -->
+            <hr>
+            <!-- Bottom Footer -->
+            <div class="footer-bottom  d-flex justify-content-between align-items-center flex-wrap">
+                <p> © <span id="currentYear"></span>AquaGuard. All Rights Reserved.</p>
+                <div class="social-links">
+                    <a href="#"><i class="bi bi-facebook"></i></a>
+                    <a href="#"><i class="bi bi-twitter-x"></i></a>
+                    <a href="#"><i class="bi bi-instagram"></i></a>
+                    <a href="#"><i class="bi bi-linkedin"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!--Footer ends here-->
+
+    <!--Back to top button-->
+    <button id="backToTop"><i class="bi bi-arrow-up"></i></button>
+    <script src="script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

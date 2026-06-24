@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator page</title>
+    <link rel="icon" type="image/png" href="./images/favicon.jpg">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="responsive.css">
+
+</head>
+
+<body>
+    <div class="container-fluid">
+        <div class="row">
+
+            <!-- Sidebar -->
+            <div class="col-lg-2 col-md-3 p-0">
+                <div class="bg-primary text-white vh-100 p-3">
+
+                    <h4 class="mb-4">💧 AquaGuard</h4>
+
+                    <ul class="nav flex-column">
+
+                        <li class="nav-item mb-2">
+                            <a href="index.html" class="nav-link text-white">
+                                📈 Dashboard
+                            </a>
+                        </li>
+
+                        <li class="nav-item mb-2">
+                            <a href="Submit.Sample.html" class="nav-link text-white">
+                                🧪 Submit Sample
+                            </a>
+                        </li>
+
+                        <li class="nav-item mb-2">
+                            <a href="results.html" class="nav-link text-white">
+                                📋 Results
+                            </a>
+                        </li>
+
+                        <li class="nav-item mb-2">
+                            <a href="records.html" class="nav-link text-white">
+                                📂 Records
+                            </a>
+                        </li>
+
+                        <li class="nav-item mb-2">
+                            <a href="calculator.html" class="nav-link text-warning fw-bold">
+                                🧮 Safety Calculator
+                            </a>
+                        </li>
+
+                        <li class="nav-item mb-2">
+                            <a href="alerts.html" class="nav-link text-white">
+                                🔔 Alerts
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Main Content -->
+            <div class="col-lg-10 col-md-9 p-4">
+
+                <h2 class="mb-3">Water Safety Calculator</h2>
+                <p class="text-muted">
+                    Calculate water quality score using WHO guideline values.
+                </p>
+
+                <div class="row">
+
+                    <!-- Form Card -->
+                    <div class="col-lg-6">
+
+                        <div class="card shadow-sm">
+
+                            <div class="card-header bg-primary text-white">
+                                Enter Water Parameters
+                            </div>
+
+                            <div class="card-body">
+
+                                <div class="mb-3">
+                                    <label class="form-label">pH</label>
+                                    <input type="number" step="0.1" class="form-control" id="ph">
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label">
+                                        TDS (mg/L)
+                                    </label>
+                                    <input type="number" class="form-control" id="tds">
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label">
+                                        Turbidity (NTU)
+                                    </label>
+                                    <input type="number" class="form-control" id="turbidity">
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label">
+                                        Nitrate (mg/L)
+                                    </label>
+                                    <input type="number" class="form-control" id="nitrate">
+                                </div>
+
+                                <button class="btn btn-primary w-100" id="calculateBtn">
+
+                                    Calculate Safety Score
+                                </button>
+
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Result Card -->
+                    <div class="col-lg-6 mt-4 mt-lg-0">
+
+                        <div class="card shadow-sm">
+
+                            <div class="card-header bg-success text-white">
+                                Calculation Result
+                            </div>
+
+                            <div class="card-body text-center">
+
+                                <h1 id="qualityScore">0%</h1>
+
+                                <span id="qualityClass" class="badge bg-secondary fs-6">
+
+                                    Waiting
+                                </span>
+
+                                <hr>
+
+                                <h5>Recommendation</h5>
+
+                                <p id="recommendation">
+                                    Enter values and calculate.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                        <!-- WHO Guide -->
+
+                        <div class="card shadow-sm mt-4">
+
+                            <div class="card-header bg-info text-white">
+                                WHO Reference Guide
+                            </div>
+
+                            <div class="card-body">
+
+                                <ul>
+                                    <li>pH: 6.5 – 8.5</li>
+                                    <li>TDS: Less than 500 mg/L</li>
+                                    <li>Turbidity: Less than 5 NTU</li>
+                                    <li>Nitrate: Less than 50 mg/L</li>
+                                </ul>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <footer class="text-center py-3 mt-4">
+
+        <small>
+
+            © 2026 AquaGuard |
+            Water Quality Monitoring System
+
+        </small>
+
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="calculator.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

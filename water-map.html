@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Water Sources Map</title>
+    <link rel="icon" type="image/png" href="./images/favicon.jpg">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <style>
+        #map {
+            height: 600px;
+            border-radius: 12px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container-fluid">
+        <div class="row">
+
+            <!-- SIDEBAR -->
+
+            <div class="col-lg-2 col-md-3 p-0">
+
+                <div class="bg-primary text-white vh-100 p-3">
+
+                    <h4>💧 AquaGuard</h4>
+
+                    <ul class="nav flex-column mt-4">
+
+                        <li class="nav-item">
+                            <a href="index.html" class="nav-link text-white">
+                                📈 Dashboard
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="Submit.Sample.html" class="nav-link text-white">
+                                🧪 Submit Sample
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="results.html" class="nav-link text-white">
+                                📋 Results
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="records.html" class="nav-link text-white">
+                                📂 Records
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="calculator.html" class="nav-link text-white">
+                                🧮 Safety Calculator
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="alerts.html" class="nav-link text-white">
+                                🔔 Alerts
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="water-map.html" class="nav-link text-warning fw-bold">
+                                🗺 Water Sources Map
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+            <!-- CONTENT -->
+
+            <div class="col-lg-10 col-md-9 p-4">
+
+                <h2>Water Sources Map</h2>
+
+                <p class="text-muted">
+                    Monitor groundwater, rivers, wells and springs.
+                </p>
+
+                <div class="row mb-4">
+
+                    <div class="col-md-3">
+                        <div class="card shadow-sm">
+                            <div class="card-body text-center">
+                                <h4 id="totalSources">0</h4>
+                                <p>Total Sources</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3">
+                        <div class="card shadow-sm">
+                            <div class="card-body text-center">
+                                <h4 id="safeSources">0</h4>
+                                <p>Safe Sources</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3">
+                        <div class="card shadow-sm">
+                            <div class="card-body text-center">
+                                <h4 id="unsafeSources">0</h4>
+                                <p>Unsafe Sources</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3">
+                        <div class="card shadow-sm">
+                            <div class="card-body text-center">
+                                <h4 id="springSources">0</h4>
+                                <p>Spring Sources</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div id="map"></div>
+
+            </div>
+        </div>
+    </div>
+
+    <footer class="text-center py-3 mt-4">
+
+        <small>
+
+            © 2026 AquaGuard |
+            Water Quality Monitoring System
+
+        </small>
+
+    </footer>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="water-map.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</body>
+
+</html>

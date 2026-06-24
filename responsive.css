@@ -1,0 +1,455 @@
+@media (max-width: 991px) {
+
+    /* Mobile sidebar + content */
+
+    .mobile-menu-btn{
+        display:block;
+        position:fixed;
+        top:15px;
+        left:15px;
+        z-index:3000;
+        pointer-events:auto;
+        border:none;
+
+        border-radius:8px;
+        background:#0d6efd;
+        color:#fff;
+        padding:10px 15px;
+        font-size:22px;
+    }
+
+    /* Results page sidebar off-canvas */
+    .sidebar-col{
+        padding:0 !important;
+    }
+
+    /* About/Contact sidebar (off-canvas on mobile)
+       About/Contact pages use: <div class="sidebar" id="sidebar"> (NOT wrapped in .sidebar-col)
+    */
+    .sidebar{
+        z-index:2500;
+    }
+
+    /* Default off-canvas state for About/Contact */
+    #sidebar{
+        width:220px;
+        position:fixed;
+        left:-220px;
+        top:0;
+        height:100%;
+        transition:.3s;
+        z-index:1000;
+        display:flex;
+        flex-direction:column;
+    }
+
+    #sidebar.active{
+        left:0;
+    }
+
+    /* Keep existing sidebar-col rules (used by other pages) */
+    .sidebar-col .sidebar{
+        width:220px;
+        position:fixed;
+        left:-220px;
+        top:0;
+        height:100%;
+        transition:.3s;
+        z-index:1000;
+        display:flex;
+        flex-direction:column;
+    }
+
+    .sidebar-col .sidebar.active{ left:0; }
+
+    .sidebar-col .sidebar.show{ left:0; }
+
+    /* Ensure main column takes full width when sidebar is off-canvas */
+    .main-results{ width:100% !important; }
+
+
+    /* hide sidebar column wrapper to prevent layout shift */
+    .sidebar-col{ display:none; }
+
+    .sidebar-col.active{ display:block; }
+
+    .main-results{ margin-left:0 !important; }
+
+    .sidebar-close{ display:block; }
+
+
+    /* when results sidebar is off-canvas, ensure it can overlay */
+    #resultsSidebarCol.active{ display:block; }
+    #resultsSidebar.active{ left:0; }
+
+    .sidebar-close{
+        display:block;
+        position:fixed;
+        top:15px;
+        right:15px;
+
+        position:sticky;
+        top:12px;
+        align-self:flex-end;
+        padding:10px 12px;
+        margin:12px 10px 0 0;
+        cursor:pointer;
+        color:#fff;
+        z-index:1;
+    }
+
+    .nav-links{
+        margin-top:auto; /* pushes links to bottom */
+    }
+
+    .home-section{
+        margin-left:0 !important;
+        width:100% !important;
+        padding-top:90px; /* avoids overlap with fixed hamburger */
+        position:relative;
+        z-index:1;
+    }
+
+    .row{
+        display:flex;
+        flex-direction:column;
+    }
+
+    .col-md-4,
+    .col-md-6,
+    .col-md-8,
+    .col-md-12,
+    .col-lg-4,
+    .col-lg-8{
+        width:100% !important;
+        flex:0 0 100% !important;
+        margin-bottom:15px;
+    }
+
+    .hero {
+        text-align: center;
+    }
+
+    .hero h1 {
+        font-size: 2.8rem;
+    }
+
+    .hero h1 {
+        font-size: 2.2rem;
+    }
+
+    .hero p {
+        font-size: 1rem;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    .hero-buttons .btn {
+        width: 100%;
+    }
+
+    /* Statistics bar */
+    .stats-wrapper {
+        flex-wrap: wrap;
+    }
+
+    .stat-item {
+        flex: 0 0 45%;
+    }
+
+    .stats-wrapper {
+        flex-direction: column;
+    }
+
+    .stat-item {
+        width: 100%;
+    }
+
+    .stat-item h2 {
+        font-size: 2rem;
+    }
+
+    /* Water quality overview */
+    .section-title h2 {
+        font-size: 2rem;
+    }
+
+    .water-quality {
+        padding: 70px 0;
+    }
+
+    /* How it works */
+    .process-image {
+        margin-bottom: 40px;
+    }
+
+    .timeline-item {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .timeline-item span {
+        margin: auto;
+    }
+
+    /* Testimonials */
+    .testimonials {
+        padding: 70px 0;
+    }
+
+    /* Partnership */
+    .partner-card {
+        height: 110px;
+    }
+
+    /* Footer */
+    .footer {
+        text-align: center;
+    }
+
+    .footer h5{
+        text-align: center;
+        padding-right: 37px;
+    }
+
+    .footer-contact li{
+        padding-right: 35px;
+    }
+
+    .footer-links li{
+        align-items: center;
+        padding-right: 35px;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .social-links {
+        justify-content: center;
+    }
+
+    /* Login */
+    .auth-image {
+        min-height: 300px;
+    }
+
+    .overlay h1 {
+        font-size: 2.5rem;
+    }
+
+    .auth-container {
+        padding: 30px;
+    }
+
+    /* Dashboard */
+    .sidebar {
+        position: fixed;
+        left: -260px;
+        top: 0;
+        height: 100%;
+        z-index: 1000;
+    }
+
+    .sidebar.show {
+        left: 0;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    .quality-status{
+        align-items: center;
+        justify-content: center;
+        margin-left: -220px;
+        width: 150%;
+    }
+
+    /* Charts */
+
+    .chart-section{
+        width: 130%;
+    }
+    .chart-card {
+        justify-content: center;
+        align-items: center;
+        height: 400px;
+        margin-left: -220px;
+        width: 200%;
+
+    }
+
+    #lineChart {
+        height: 280px !important;
+    }
+
+    #barChart,
+    #pieChart {
+        height: 300px !important;
+    }
+
+    /* Submit sample */
+    .step-progress {
+        gap: 20px;
+    }
+
+    .step span {
+        width: 50px;
+        height: 50px;
+    }
+
+    .form-card,
+    .preview-card {
+        padding: 20px;
+    }
+
+    .upload-box {
+        padding: 30px 20px;
+    }
+
+    .upload-icon {
+        font-size: 3rem;
+    }
+
+    .form-step .row {
+        display: block;
+    }
+
+/* Result page */
+    .results-hero {
+        height: 30vh;
+        min-height: 220px;
+    }
+
+    .status-section{ margin-top: 0; }
+    .main-results{ padding-top: 20px; }
+
+    .status-card{ padding: 20px !important; }
+    .score-circle{ width: 110px; height: 110px; }
+    .report-card{ padding: 18px !important; }
+
+    .sample-image-section img{ margin-bottom: 14px; }
+
+    /* Submit sample */
+    .preview-card img{ width: 100% !important; height: auto !important; }
+
+
+
+    .status-card {
+        text-align: center;
+    }
+
+    .score-circle {
+        margin-top: 20px;
+    }
+
+    .summary-card {
+        text-align: center;
+    }
+
+    .report-card{
+        padding:20px;
+    }
+
+    .sample-image-section img{
+        margin-bottom:20px;
+    }
+
+    .report-card .btn{
+        margin-bottom:10px;
+    }
+
+    .records-header h2{
+        font-size:1.6rem;
+    }
+
+    .table{
+        font-size:.9rem;
+    }
+
+    #scoreResult {
+        font-size: 3rem;
+    }
+
+    .card {
+        margin-bottom: 15px;
+    }
+
+    /* results hamburger */
+    .mobile-menu-btn{
+        display:block;
+        position:fixed;
+        top:15px;
+        left:15px;
+        z-index:2000;
+        border:none;
+        border-radius:8px;
+        background:#0d6efd;
+        color:#fff;
+        padding:10px 15px;
+        font-size:22px;
+    }
+
+    .main-content{
+        margin-left:0;
+        width:100%;
+        padding-top:70px;
+    }
+
+    /* MOBILE for records */
+    .home-section {
+        margin-left: 0;
+        width: 100%;
+        padding: 80px 15px 20px;
+    }
+
+    .row {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .col-md-4,
+    .col-md-6,
+    .col-md-8,
+    .col-md-12 {
+        width: 100%;
+        margin-bottom: 15px;
+    }
+}
+
+@media (max-width: 768px) {
+    .home-section {
+        margin-left: 0 !important;
+        width: 100% !important;
+        padding: 70px 15px 20px;
+    }
+
+    .container,
+    .container-fluid {
+        padding-left: 10px !important;
+        padding-right: 10px !important;
+    }
+
+    h1, h2, h3 {
+        font-size: 1.5rem;
+    }
+
+    p {
+        font-size: 0.95rem;
+        line-height: 1.6;
+    }
+
+    .sidebar {
+        z-index: 2000;
+    }
+
+    .home-section {
+        position: relative;
+        z-index: 1;
+    }
+}
+
